@@ -43,9 +43,15 @@ resource "aws_security_group" "my_security_group" {
 
 
 resource "aws_instance" "my_instance" {
+    for_each = tomap({
+        single-terra-instance-1 = "t3.micro"
+        single-terra-instance-2 = "t3.micro"
+    }
+
+    )
     key_name = aws_key_pair.deployer_key.key_name
     security_groups = [ aws_security_group.my_security_group.name ]
-    instance_type = var.ec2_instance_type
+    instance_type = each.value
     ami = var.ec2_ami_id
     user_data = file("scripts.sh")
 
@@ -55,7 +61,7 @@ resource "aws_instance" "my_instance" {
     }
 
     tags = {
-        Name = "single-terra-instance"
+        Name = each.key
     }
 }
 
