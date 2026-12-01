@@ -14,7 +14,7 @@ variable "ec2_key_name" {
   default     = "terra-key-ec2" 
 }
 
-variable "ec2_volume_size" {
+variable "ec2_default_volume_size" {
   type        = number
   default     = 10 
 }
@@ -24,3 +24,8 @@ variable "ec2_volume_type" {
   default     = "gp3" 
 }
 
+
+variable "env" {
+  default = "prod"
+  type = string
+}
