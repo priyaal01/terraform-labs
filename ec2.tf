@@ -56,13 +56,20 @@ resource "aws_instance" "my_instance" {
     user_data = file("scripts.sh")
 
     root_block_device {
-      volume_size = var.ec2_volume_size
+      volume_size = var.env == "prod" ? 20 : var.ec2_default_volume_size
       volume_type = var.ec2_volume_type
     }
 
     tags = {
         Name = each.key
     }
+}
+
+
+resource "aws_instance" "my_new_instance"{
+    ami  = "unknown"
+    instance_type = "unknown"
+
 }
 
 # module "ec2_instance" {
