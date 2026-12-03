@@ -8,6 +8,11 @@ variable "ec2_ami_id" {
   default     = "ami-0cd977c8141478382" 
 }
 
+variable "ec2_ami_id_two" {
+  type = string
+  default = "ami-0fc046003f946a104"
+}
+
 
 variable "ec2_key_name" {
   type        = string
