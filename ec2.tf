@@ -46,6 +46,8 @@ resource "aws_instance" "my_instance" {
     for_each = tomap({
         single-terra-instance-1 = "t3.micro"
         single-terra-instance-2 = "t3.micro"
+        single-terra-instance-4 = "t3.large"
+
     }
 
     )
