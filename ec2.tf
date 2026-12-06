@@ -44,7 +44,6 @@ resource "aws_security_group" "my_security_group" {
 
 resource "aws_instance" "my_instance" {
     for_each = tomap({
-        single-terra-instance-prod = "t3.micro"
         single-terra-instance-prod = "t3.small"
     }
 
