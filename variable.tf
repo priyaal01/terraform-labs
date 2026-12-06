@@ -31,6 +31,6 @@ variable "ec2_volume_type" {
 
 
 variable "env" {
-  default = "prod"
+  default = "dev"
   type = string
 }
