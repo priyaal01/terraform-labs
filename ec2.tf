@@ -9,7 +9,7 @@ resource "aws_default_vpc" "default" {
 
 
 resource "aws_security_group" "my_security_group" {
-  name        = "allow_ssh_sg"
+  name        = "allow_ssh_sg_dev"
   description = "Allow SSH inbound traffic"
   vpc_id      = aws_default_vpc.default.id
 
@@ -44,10 +44,7 @@ resource "aws_security_group" "my_security_group" {
 
 resource "aws_instance" "my_instance" {
     for_each = tomap({
-        single-terra-instance-1 = "t3.micro"
-        single-terra-instance-2 = "t3.micro"
-        single-terra-instance-4 = "t3.large"
-
+        single-terra-instance-dev = "t3.micro"
     }
 
     )
@@ -68,15 +65,6 @@ resource "aws_instance" "my_instance" {
     }
 }
 
-resource "aws_instance" "ec2-instance"{
-    ami = var.ec2_ami_id_two
-    instance_type = var.ec2_instance_type
-
-    tags = {
-      Name = "terra-instance"
-    }
-
-}
 
 # module "ec2_instance" {
 #   source  = "terraform-aws-modules/ec2-instance/aws"
