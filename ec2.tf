@@ -44,10 +44,8 @@ resource "aws_security_group" "my_security_group" {
 
 resource "aws_instance" "my_instance" {
     for_each = tomap({
-        single-terra-instance-1 = "t3.micro"
-        single-terra-instance-2 = "t3.micro"
-        single-terra-instance-4 = "t3.large"
-
+        single-terra-instance-prod = "t3.micro"
+        single-terra-instance-prod = "t3.small"
     }
 
     )
@@ -64,18 +62,10 @@ resource "aws_instance" "my_instance" {
 
     tags = {
         Name = each.key
+        Environment = var.env
     }
 }
 
-resource "aws_instance" "ec2-instance"{
-    ami = var.ec2_ami_id_two
-    instance_type = var.ec2_instance_type
-
-    tags = {
-      Name = "terra-instance"
-    }
-
-}
 
 # module "ec2_instance" {
 #   source  = "terraform-aws-modules/ec2-instance/aws"
